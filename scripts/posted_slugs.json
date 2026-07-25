@@ -167,6 +167,7 @@
   "speculative-decoding-shifted-our-output-distribution-and-evals-missed-it",
   "speeding-up-agentic-workflows-with-websockets-in-the-responses-api",
   "stop-building-openai-wrappers-how-to-build-defensible-ai-apps",
+  "stop-manually-logging-your-ai-api-calls-one-line-auto-logging-for-openai-and-ant",
   "stop-tailwind-class-conflicts-build-resilient-react-components",
   "stop-wasting-your-llm-context-window-a-practical-strategy",
   "stop-wrestling-with-merge-conflicts-automate-the-whole-workflow",
