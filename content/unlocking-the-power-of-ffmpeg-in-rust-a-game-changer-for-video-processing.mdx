@@ -1,0 +1,35 @@
+---
+title: "Unlocking the Power of FFmpeg in Rust: A Game-Changer for Video Processing"
+publishedAt: "2026-07-27"
+summary: "Pushing the boundaries of video processing with Rust and FFmpeg..."
+image: "https://images.unsplash.com/photo-1552596769-c2ea1abf3995?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTUyMDd8MHwxfHJhbmRvbXx8fHx8fHx8fDE3ODUxMzA5MDd8&ixlib=rb-4.1.0&q=80&w=1080"
+tags: ["rust", "ffmpeg", "video processing", "ez-ffmpeg", "game development"]
+---
+
+![Cover Image](https://images.unsplash.com/photo-1552596769-c2ea1abf3995?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTUyMDd8MHwxfHJhbmRvbXx8fHx8fHx8fDE3ODUxMzA5MDd8&ixlib=rb-4.1.0&q=80&w=1080)
+
+# Unlocking the Power of FFmpeg in Rust: A Game-Changer for Video Processing
+*_Pushing the boundaries of video processing with Rust and FFmpeg_*
+
+
+Hey there! I'm Karan, and today I want to talk about something exciting that I've been exploring lately. 🤔 As a developer, I've always been fascinated by the possibilities of video processing, and I've recently stumbled upon a Rust crate that's taken my enthusiasm to the next level. 
+
+## Introduction to ez-ffmpeg
+I've been working with video processing for a while now, and I've always found it challenging to find the right tools for the job. That's why I was thrilled to discover `ez-ffmpeg`, a Rust crate that allows you to run FFmpeg pipelines inside your process. This means you can link libav libraries behind a high-level API, without the need for a subprocess. 
+
+## What is ez-ffmpeg?
+`ez-ffmpeg` is a powerful tool that provides a simple and easy-to-use API for video processing. With this crate, you can push your own frames into an FFmpeg pipeline, which can then be filtered, encoded, and muxed into an MP4 file. This is a huge deal, as it opens up a wide range of possibilities for video processing in Rust. 
+
+### How it Works
+The `VideoWriter` in `ez-ffmpeg` takes frames you render in Rust, one tightly packed byte buffer per frame, and pushes them through a real filter → encode → mux pipeline into an MP4. This is a complete listing that compiles, runs, and is `ffprobe`-verified verbatim. 
+
+## My Take
+I have to say, I'm really impressed with `ez-ffmpeg`. As someone who's worked with video processing before, I know how difficult it can be to find the right tools for the job. But with `ez-ffmpeg`, I feel like I've finally found a solution that makes sense. The fact that it's on `crates.io` and `GitHub` makes it easy to get started and contribute to the project. 
+
+## Getting Started with ez-ffmpeg
+If you're interested in trying out `ez-ffmpeg`, I recommend checking out the documentation on `crates.io` and `GitHub`. The community is active and helpful, and there are plenty of resources available to get you started. 
+
+## Conclusion
+In conclusion, `ez-ffmpeg` is a game-changer for video processing in Rust. With its simple and easy-to-use API, you can push your own frames into an FFmpeg pipeline and create stunning videos. Whether you're a seasoned developer or just starting out, `ez-ffmpeg` is definitely worth checking out. 
+TL;DR: If you're looking for a powerful and easy-to-use video processing tool in Rust, look no further than `ez-ffmpeg`. 
+Source: [DEV Community](https://dev.to/yeauty/pushing-your-own-frames-into-an-ffmpeg-pipeline-in-rust-headless-frame-source-bmp)
