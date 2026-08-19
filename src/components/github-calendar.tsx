@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { ActivityCalendar } from "react-activity-calendar";
 import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
@@ -11,6 +11,7 @@ export function GithubContributions() {
   const [mounted, setMounted] = useState(false);
   const [data, setData] = useState<any[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -26,10 +27,24 @@ export function GithubContributions() {
       .catch(() => setError("Failed to load contributions"));
   }, []);
 
+  useEffect(() => {
+    if (data.length > 0 && scrollContainerRef.current) {
+      const container = scrollContainerRef.current;
+      container.scrollLeft = container.scrollWidth;
+      
+      const timer = setTimeout(() => {
+        container.scrollLeft = container.scrollWidth;
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [data]);
+
   const theme = {
     light: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
     dark: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
   };
+
+  const totalContributions = data.reduce((acc, curr) => acc + curr.count, 0);
 
   if (!mounted || (data.length === 0 && !error)) {
     return (
@@ -68,17 +83,32 @@ export function GithubContributions() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="p-4 hover:scale-[1.02] flex items-center justify-center transition-transform duration-300">
-          <ActivityCalendar
-            data={data}
-            theme={theme}
-            colorScheme={resolvedTheme as "light" | "dark"}
-            fontSize={12}
-            blockSize={12}
-            blockMargin={4}
-            showTotalCount={false}
-            showColorLegend={false}
-          />
+        <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b pb-3 border-border/50">
+          <div>
+            <h3 className="font-semibold text-base text-foreground">GitHub Activity</h3>
+            <p className="text-xs text-muted-foreground">My open source contributions</p>
+          </div>
+          <div className="text-xs sm:text-sm font-medium text-muted-foreground sm:text-right">
+            <span className="text-base sm:text-lg font-bold text-foreground tabular-nums">{totalContributions}</span> contributions this year
+          </div>
+        </div>
+        <div 
+          ref={scrollContainerRef}
+          className="w-full overflow-x-auto p-4 flex md:justify-center justify-start transition-transform duration-300 hover:scale-[1.02] no-scrollbar scroll-smooth"
+          style={{ WebkitOverflowScrolling: "touch" }}
+        >
+          <div className="min-w-max">
+            <ActivityCalendar
+              data={data}
+              theme={theme}
+              colorScheme={resolvedTheme as "light" | "dark"}
+              fontSize={12}
+              blockSize={12}
+              blockMargin={4}
+              showTotalCount={false}
+              showColorLegend={false}
+            />
+          </div>
         </div>
       </motion.div>
     </div>

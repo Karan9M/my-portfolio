@@ -15,9 +15,9 @@ export const DATA = {
   location: "Ahmedabad, India",
   locationLink: "https://www.google.com/maps/place/Ahmedabad",
   description:
-    "Full-Stack Product Engineer (AI-Augmented) — shipping production-grade B2B SaaS at 3× speed 🚀",
+    "Full-Stack Product Engineer | Product engineer — shipping production-grade B2B SaaS at 3× speed 🚀",
   summary:
-    "High-velocity Product Engineer specializing in shipping production-grade B2B SaaS from zero to one. I leverage an AI-augmented workflow (Cursor, Claude, Copilot, V0) to deliver features **3× faster** than standard development cycles — compressing 2-week sprints into 2 days without sacrificing architecture quality. Currently serving as the **sole architect and primary engineer** at [SpeedMVPs](https://speedmvps.com/), owning every layer from DB schema design to production UI. Built and launched [AiLeadz](https://www.aileadz.io/) — a live B2B platform with 250M+ verified contacts — as the single engineer behind all system-design and product decisions. Seeking to help early-stage founders ship their *Zero to One* products remotely.",
+    "High-velocity **Full-Stack Product Engineer** specializing in shipping production-grade B2B SaaS and AI-driven platforms. Currently contributing to **[Superkalam](https://superkalam.com/)** (YC-backed edtech), architecting their web learning platform, dashboards, leaderboards, and current affairs module. Leverages an AI-augmented workflow (Cursor, Claude, Copilot) to accelerate development cycles by **60%** – consistently shipping features in 2 days vs. standard 2-week sprints. Previously built and launched **[AiLeadz](https://www.aileadz.io/)** (250M+ verified contacts platform), **MaterialMate** (AI construction estimator with Qwen2.5-VL), and **MyClassGPT** (LLM-driven EdTech with RAG pipelines). Proven track record as sole architect and primary engineer on mission-critical systems with zero senior oversight. Seeking to build scalable products with early-stage teams remotely.",
   avatarUrl: "/Avatar.png",
   skills: [
     "TypeScript",
@@ -160,6 +160,18 @@ export const DATA = {
   },
   work: [
     {
+      company: "Superkalam",
+      href: "https://superkalam.com/",
+      badges: ["YC-backed", "Remote"],
+      location: "Remote",
+      title: "Product Engineering Intern",
+      logoUrl: "/images/superkalam.png",
+      start: "April 2026",
+      end: "Present",
+      description:
+        "Architected and engineered end-to-end features for YC-backed edtech platform; independently owned feature development, testing, and deployment across all product layers. Built comprehensive Learn module enabling interactive content delivery, progress tracking, personalized learning paths, and real-time engagement analytics. Engineered leaderboard system and dashboard infrastructure with real-time metrics, user performance visualization, and gamification analytics integrated into core platform. Developed Current Affairs module featuring content categorization engine, curation workflows, and seamless integration with main learning platform. Collaborated cross-functionally with product and design teams translating requirements into scalable, maintainable code; iterated based on user feedback and performance data.",
+    },
+    {
       company: "SpeedMVPs",
       href: "https://speedmvps.com/",
       badges: ["Remote"],
@@ -167,7 +179,7 @@ export const DATA = {
       title: "Full-Stack Product Engineer (Core Team)",
       logoUrl: "/images/speedmvps.png",
       start: "Sept 2025",
-      end: "Present",
+      end: "April 2026",
       description:
         "Sole architect and primary engineer for all high-complexity platform features — making system-design decisions, DB schema choices, and API contracts independently. Reduced feature delivery time by 60% through AI-augmented workflows (Cursor, Claude Dev, GitHub Copilot). Built and launched AiLeadz end-to-end — a B2B lead-gen SaaS with 250M+ verified contacts, AI-driven lead scoring, automated cold-email campaigns, and real-time analytics (featured on 47+ platforms, 4.9/5 rating). Engineered MaterialMate (M-Mate), an AI construction estimator integrating the Qwen2.5-VL vision model, a plumbing rules engine, and a PostgreSQL SKU matcher. Shipped MyClassGPT, an LLM-driven EdTech platform with a RAG pipeline serving contextual answers in under 1.5 seconds.",
     },

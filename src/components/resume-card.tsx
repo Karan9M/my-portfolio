@@ -65,7 +65,7 @@ export const ResumeCard = ({
                     {badges.map((badge, index) => (
                       <Badge
                         variant="secondary"
-                        className="align-middle text-xs bg-primary text-primary-foreground border border-primary"
+                        className="align-middle text-xs bg-primary text-primary-foreground border border-primary hover:bg-background hover:text-foreground"
                         key={index}
                       >
                         {badge}
