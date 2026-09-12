@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Auto Blog Generator for mekaran.vercel.app
+Auto Blog Generator for karan9.tech
 Fetches top tech news from RSS feeds → generates a blog post in Karan's style
 using Groq (free, fast) → commits MDX to the repo.
 Runs via GitHub Actions twice daily.
@@ -435,7 +435,7 @@ def write_mdx(slug: str, title: str, summary: str, body: str,
     fm_lines.append("---")
 
     frontmatter = "\n".join(fm_lines)
-    
+
     # Inject the image into the markdown body (right below the H1 or at the top)
     if image_url:
         body = f"![Cover Image]({image_url})\n\n" + body
@@ -484,7 +484,7 @@ def main():
     posted_slugs.add(article["slug"])
     save_posted_slugs(posted_slugs)
 
-    site_url = os.environ.get("SITE_URL", "https://mekaran.vercel.app").rstrip("/")
+    site_url = os.environ.get("SITE_URL", "https://karan9.tech").rstrip("/")
     post_url = f"{site_url}/blog/{slug}"
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 

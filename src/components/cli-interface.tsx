@@ -1,87 +1,158 @@
-'use client';
+"use client";
 
-import { DATA } from '@/data/resume';
-import { motion } from 'framer-motion';
-import { ArrowLeft, Copy } from 'lucide-react';
-import { useTheme } from 'next-themes';
-import { JetBrains_Mono } from 'next/font/google';
-import { useEffect, useRef, useState } from 'react';
+import { Subheading } from "@/components/subheading";
+import { DATA } from "@/data/resume";
+import { SPRING_CONFIG } from "@/lib/motion-config";
+import { cn } from "@/lib/utils";
+import { AnimatePresence, motion } from "motion/react";
+import { Check, Copy } from "lucide-react";
+import { JetBrains_Mono } from "next/font/google";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
-const jetbrainsMono = JetBrains_Mono({ 
-  subsets: ['latin'],
-  variable: '--font-mono'
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-cli-mono",
 });
 
+/** Original portfolio banner — “KARAN CLI” */
 const ASCII_ART = `
-██   ██  █████  ██████   █████  ███    ██      ██████ ██      ██ 
-██  ██  ██   ██ ██   ██ ██   ██ ████   ██     ██      ██      ██ 
-█████   ███████ ██████  ███████ ██ ██  ██     ██      ██      ██ 
-██  ██  ██   ██ ██   ██ ██   ██ ██  ██ ██     ██      ██      ██ 
-██   ██ ██   ██ ██   ██ ██   ██ ██   ████      ██████ ███████ ██ 
-`;
+██   ██  █████  ██████   █████  ███    ██      ██████ ██      ██
+██  ██  ██   ██ ██   ██ ██   ██ ████   ██     ██      ██      ██
+█████   ███████ ██████  ███████ ██ ██  ██     ██      ██      ██
+██  ██  ██   ██ ██   ██ ██   ██ ██  ██ ██     ██      ██      ██
+██   ██ ██   ██ ██   ██ ██   ██ ██   ████      ██████ ███████ ██
+`.trimEnd();
 
-const MOBILE_ASCII_ART = `
-██   ██  ██████ ██      ██ 
-██  ██  ██      ██      ██ 
-█████   ██      ██      ██ 
-██  ██  ██      ██      ██ 
-██   ██  ██████ ███████ ██ 
-`;
+const MOBILE_ASCII = `
+██   ██  ██████ ██      ██
+██  ██  ██      ██      ██
+█████   ██      ██      ██
+██  ██  ██      ██      ██
+██   ██  ██████ ███████ ██
+`.trimEnd();
+
+const SEP = "__SEP__";
+const COLOR_STORAGE_KEY = "cli-text-color";
+
+const CLI_COLORS = [
+  {
+    id: "default",
+    label: "default",
+    /** Theme-aware; resolved at render via CSS */
+    value: null as string | null,
+    swatch: "linear-gradient(135deg, #a8a29e 0%, #44403c 100%)",
+  },
+  { id: "green", label: "green", value: "#16a34a", swatch: "#16a34a" },
+  { id: "amber", label: "amber", value: "#d97706", swatch: "#d97706" },
+  { id: "cyan", label: "cyan", value: "#0891b2", swatch: "#0891b2" },
+  { id: "violet", label: "violet", value: "#7c3aed", swatch: "#7c3aed" },
+  { id: "rose", label: "rose", value: "#e11d48", swatch: "#e11d48" },
+  { id: "sky", label: "sky", value: "#0284c8", swatch: "#0284c8" },
+  { id: "lime", label: "lime", value: "#65a30d", swatch: "#65a30d" },
+] as const;
+
+type CliColorId = (typeof CLI_COLORS)[number]["id"];
 
 interface CliInterfaceProps {
   onGuiCommand: () => void;
-  onMinimize?: () => void;
-  onMaximize?: () => void;
-  onClose?: () => void;
 }
 
-const ALIASES = {
-  ls: 'projects',
-  h: 'help',
-  '?': 'help',
-  v: 'version',
-  g: 'gui',
-  a: 'about',
-  s: 'skills',
-  e: 'exp',
-  p: 'projects',
-  c: 'contact',
-  t: 'theme',
+const ALIASES: Record<string, string> = {
+  ls: "projects",
+  h: "help",
+  "?": "help",
+  v: "version",
+  g: "gui",
+  a: "about",
+  s: "skills",
+  e: "exp",
+  p: "projects",
+  c: "contact",
+  colour: "color",
+  col: "color",
 };
 
-const COMMANDS = {
-  help: 'Available commands:\n\n' +
-    'help     (h, ?)  - Show this help message\n' +
-    'about    (a)     - Display information about me\n' +
-    'skills   (s)     - List my technical skills\n' +
-    'projects (p, ls) - List my projects\n' +
-    'edu             - Show my education\n' +
-    'contact   (c)    - Display contact information\n' +
-    'social          - Show social media links\n' +
-    'version  (v)    - Show CLI version\n' +
-    'clear          - Clear the terminal\n' +
-    'gui      (g)    - Switch to GUI mode\n\n' +
-    'Tip: Use Tab for command completion and ↑↓ for command history',
-  about: () => `${DATA.name}\n${DATA.description}\n\n${DATA.summary}`,
-  skills: () => `Skills:\n${DATA.skills.join(', ')}`,
-  projects: () => DATA.projects.map(project => 
-    `\n${project.title}\n${project.description}\nTech: ${project.technologies.join(', ')}\n`
-  ).join('\n'),
-  edu: () => DATA.education.map(edu => 
-    `\n${edu.school} - ${edu.degree}\n${edu.start} - ${edu.end}\n`
-  ).join('\n'),
-  contact: () => `Email: ${DATA.contact.email}\nPhone: ${DATA.contact.tel}`,
-  social: () => Object.entries(DATA.contact.social)
-    .map(([platform, data]) => `${platform}: ${data.url}`)
-    .join('\n'),
-  version: () => 'karan.dev CLI v1.0.0',
-  clear: 'CLEAR',
-  gui: 'GUI',
+function stripMd(text: string) {
+  return text.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+}
+
+const SHORT_DEGREES: Record<string, string> = {
+  "Bachelor of Engineering — Computer Science (Lateral Entry via Diploma)":
+    "B.E. Computer Science",
+  "Diploma — Computer Science": "Diploma, Computer Science",
 };
 
-type CommandType = keyof typeof COMMANDS;
+function colorHelp(current: string) {
+  const names = CLI_COLORS.map((c) => c.id).join(" · ");
+  return (
+    "terminal text color\n\n" +
+    `  current   ${current}\n` +
+    `  options   ${names}\n\n` +
+    "usage\n" +
+    "  color            list colors\n" +
+    "  color green      set text color\n" +
+    "  color default    reset to theme\n\n" +
+    "or tap the dots in the title bar"
+  );
+}
 
-function makeLinksClickable(text: string) {
+const COMMANDS: Record<string, string | (() => string)> = {
+  help:
+    "available commands\n\n" +
+    "  help       show this help          (h, ?)\n" +
+    "  about      who i am                (a)\n" +
+    "  skills     technical skills        (s)\n" +
+    "  exp        work experience         (e)\n" +
+    "  projects   selected projects       (p, ls)\n" +
+    "  edu        education\n" +
+    "  contact    email & phone           (c)\n" +
+    "  social     social links\n" +
+    "  color      text color              (col)\n" +
+    "  version    cli version             (v)\n" +
+    "  clear      clear the screen\n" +
+    "  gui        back to portfolio       (g)\n\n" +
+    "tab completes · ↑↓ history · click a line to copy",
+  about: () =>
+    `${stripMd(DATA.name.replace(/[^\w\s.-]/g, "").trim())}\n${stripMd(DATA.description)}\n\n${stripMd(DATA.summary)}`,
+  skills: () => DATA.skills.join(" · "),
+  exp: () =>
+    DATA.work
+      .map(
+        (job) =>
+          `${job.company} — ${job.title}\n${job.start} – ${job.end}\n${job.description}`,
+      )
+      .join("\n\n"),
+  projects: () =>
+    DATA.projects
+      .slice(0, 6)
+      .map(
+        (p) =>
+          `${p.title}\n${p.description}\n${p.technologies.slice(0, 6).join(" · ")}`,
+      )
+      .join("\n\n"),
+  edu: () =>
+    DATA.education
+      .map((e) => {
+        const degree = SHORT_DEGREES[e.degree] ?? e.degree;
+        return `${e.school} — ${degree}\n${e.start} – ${e.end}`;
+      })
+      .join("\n\n"),
+  contact: () => `email   ${DATA.contact.email}\nphone   ${DATA.contact.tel}`,
+  social: () =>
+    Object.entries(DATA.contact.social)
+      .map(([platform, data]) => `${platform.padEnd(10)} ${data.url}`)
+      .join("\n"),
+  version: () => "karan.dev cli  ·  v2.0.0",
+  clear: "CLEAR",
+  gui: "GUI",
+};
+
+function isCliColorId(value: string): value is CliColorId {
+  return CLI_COLORS.some((c) => c.id === value);
+}
+
+function linkify(text: string) {
   const urlRegex = /(https?:\/\/[^\s]+)/g;
   return text.split(urlRegex).map((part, i) => {
     if (part.match(urlRegex)) {
@@ -91,247 +162,503 @@ function makeLinksClickable(text: string) {
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-400 hover:underline cursor-pointer"
+          className="underline decoration-dotted underline-offset-4 opacity-90 transition-opacity hover:opacity-100"
+          style={{ color: "var(--cli-text)", textDecorationColor: "color-mix(in oklab, var(--cli-text) 35%, transparent)" }}
           onClick={(e) => e.stopPropagation()}
         >
           {part}
         </a>
       );
     }
-    return part;
+    return <span key={i}>{part}</span>;
   });
 }
 
-// Helper function to format command output
-function formatCommandLine(line: string, currentTheme: string | undefined) {
-  if (!line || !currentTheme) return line;
-  if (line.startsWith('$')) {
-    return (
-      <>
-        <span className={currentTheme === 'dark' ? 'text-fuchsia-500' : 'text-fuchsia-600'}>dev@karan:~</span>
-        <span className={currentTheme === 'dark' ? 'text-green-400' : 'text-green-600'}>$</span>
-        {' '}{line.slice(1)}
-      </>
-    );
-  }
-  return makeLinksClickable(line);
+function Prompt() {
+  return (
+    <span className="shrink-0 select-none">
+      <span className="font-medium" style={{ color: "var(--cli-text)" }}>
+        dev@karan
+      </span>
+      <span style={{ color: "var(--cli-text-faint)" }}>:</span>
+      <span style={{ color: "var(--cli-text-muted)" }}>~</span>
+      <span style={{ color: "var(--cli-text-faint)" }}>$</span>
+    </span>
+  );
 }
 
-export function CliInterface({ onGuiCommand, onMinimize, onMaximize, onClose }: CliInterfaceProps) {
-  const [input, setInput] = useState('');
+function AsciiBanner({ compact }: { compact: boolean }) {
+  return (
+    <pre
+      aria-hidden
+      className={cn(
+        "mb-1 select-none overflow-x-hidden whitespace-pre leading-[1.15]",
+        compact
+          ? "text-[clamp(6px,2.8vw,11px)]"
+          : "text-[clamp(7px,1.55vw,12px)]",
+      )}
+      style={{ color: "var(--cli-text)" }}
+    >
+      {compact ? MOBILE_ASCII : ASCII_ART}
+    </pre>
+  );
+}
+
+function ColorSwatches({
+  value,
+  onChange,
+}: {
+  value: CliColorId;
+  onChange: (id: CliColorId) => void;
+}) {
+  return (
+    <div
+      className="flex items-center gap-1.5"
+      role="radiogroup"
+      aria-label="Terminal text color"
+      onClick={(e) => e.stopPropagation()}
+    >
+      {CLI_COLORS.map((c) => {
+        const active = value === c.id;
+        return (
+          <motion.button
+            key={c.id}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            aria-label={c.label}
+            title={`color ${c.label}`}
+            whileHover={{ scale: 1.12 }}
+            whileTap={{ scale: 0.9 }}
+            transition={{ type: "spring", stiffness: 500, damping: 28 }}
+            onClick={() => onChange(c.id)}
+            className={cn(
+              "relative size-3 rounded-full outline-none transition-[box-shadow]",
+              "ring-1 ring-black/10 dark:ring-white/20",
+              active &&
+                "ring-2 ring-offset-1 ring-offset-white ring-stone-500/50 dark:ring-offset-neutral-900 dark:ring-white/40",
+            )}
+            style={{ background: c.swatch }}
+          >
+            {active ? (
+              <span className="absolute inset-0 flex items-center justify-center">
+                <Check
+                  className="size-2 drop-shadow-sm"
+                  strokeWidth={3}
+                  style={{
+                    color: c.id === "default" || c.id === "amber" || c.id === "lime"
+                      ? "#fafaf9"
+                      : "#fff",
+                  }}
+                />
+              </span>
+            ) : null}
+          </motion.button>
+        );
+      })}
+    </div>
+  );
+}
+
+function bootLines(compact: boolean) {
+  return [
+    compact ? "__ASCII_MOBILE__" : "__ASCII__",
+    "",
+    "welcome to karan's portfolio cli.",
+    'type "help" to get started — or "color" to recolor.',
+    SEP,
+  ];
+}
+
+export function CliInterface({ onGuiCommand }: CliInterfaceProps) {
+  const [input, setInput] = useState("");
   const [isMobile, setIsMobile] = useState(false);
-  const [output, setOutput] = useState<string[]>([]);
-  const [commandHistory, setCommandHistory] = useState<string[]>([]);
+  const [lines, setLines] = useState<string[]>([]);
+  const [history, setHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
-  const [isMounted, setIsMounted] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [colorId, setColorId] = useState<CliColorId>("default");
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const outputRef = useRef<HTMLDivElement>(null);
-  const { setTheme } = useTheme();
-
-  // Force dark theme
-  useEffect(() => {
-    setTheme('dark');
-  }, [setTheme]);
+  const bootDone = useRef(false);
 
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    setIsMounted(true);
-    setOutput([
-      isMobile ? 'Welcome to Karan.dev CLI! 👋' : ASCII_ART + '\nWelcome to my portfolio CLI! 👋',
-      'Type "help" or "?" to see available commands.',
-      ''
-    ]);
+    setMounted(true);
+    try {
+      const saved = localStorage.getItem(COLOR_STORAGE_KEY);
+      if (saved && isCliColorId(saved)) setColorId(saved);
+    } catch {
+      /* ignore */
+    }
+    const onResize = () => setIsMobile(window.innerWidth < 640);
+    onResize();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
-    return () => {
-      window.removeEventListener('resize', checkMobile);
-      setIsMounted(false);
-    };
-  }, [isMobile]);
-
-  // Scroll to bottom when output changes
   useEffect(() => {
-    if (bottomRef.current) {
-      bottomRef.current.scrollIntoView({ behavior: 'smooth' });
+    if (!mounted) return;
+    try {
+      localStorage.setItem(COLOR_STORAGE_KEY, colorId);
+    } catch {
+      /* ignore */
     }
-  }, [output]);
+  }, [colorId, mounted]);
 
-  const handleCommand = (cmd: string) => {
-    const trimmedCmd = cmd.trim().toLowerCase();
-    const [command, ...args] = trimmedCmd.split(' ');
-    const resolvedCmd = ALIASES[command as keyof typeof ALIASES] || command;
-    
-    if (resolvedCmd === 'clear') {
-      setOutput([]);
+  useEffect(() => {
+    if (!mounted || bootDone.current) return;
+    bootDone.current = true;
+    setLines(bootLines(isMobile));
+  }, [mounted, isMobile]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [lines]);
+
+  const focusInput = useCallback(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  const activeColor = useMemo(
+    () => CLI_COLORS.find((c) => c.id === colorId) ?? CLI_COLORS[0],
+    [colorId],
+  );
+
+  const cliColorStyle = useMemo(() => {
+    const base = activeColor.value ?? "hsl(var(--foreground))";
+    return {
+      fontFamily: "var(--font-cli-mono), ui-monospace, monospace",
+      ["--cli-text" as string]: base,
+      ["--cli-text-muted" as string]: activeColor.value
+        ? `color-mix(in oklab, ${activeColor.value} 72%, transparent)`
+        : "hsl(var(--foreground) / 0.7)",
+      ["--cli-text-faint" as string]: activeColor.value
+        ? `color-mix(in oklab, ${activeColor.value} 40%, transparent)`
+        : "hsl(var(--foreground) / 0.4)",
+      ["--cli-caret" as string]: base,
+    } as React.CSSProperties;
+  }, [activeColor]);
+
+  const setColor = useCallback((id: CliColorId) => {
+    setColorId(id);
+  }, []);
+
+  const appendExchange = (cmd: string, outputLines: string[]) => {
+    setLines((prev) => [...prev, `$ ${cmd}`, ...outputLines, SEP]);
+  };
+
+  const runCommand = (raw: string) => {
+    const trimmed = raw.trim();
+    if (!trimmed) return;
+
+    const parts = trimmed.toLowerCase().split(/\s+/);
+    const [command, ...args] = parts;
+    const resolved = ALIASES[command] || command;
+
+    if (resolved === "clear") {
+      setLines(bootLines(isMobile));
       return;
     }
 
-    if (resolvedCmd === 'gui') {
-      setOutput(prev => [...prev, `$ ${cmd}`, 'Switching to GUI mode...', '']);
-      setTimeout(onGuiCommand, 500);
+    if (resolved === "gui") {
+      appendExchange(trimmed, ["switching to gui…"]);
+      window.setTimeout(onGuiCommand, 420);
       return;
     }
 
-    if (resolvedCmd === 'theme' || resolvedCmd === 't') {
-      setTheme('dark');
-      setOutput(prev => [...prev, `$ ${cmd}`, 'Terminal is always in dark theme', '']);
+    if (resolved === "color") {
+      const next = args[0];
+      if (!next || next === "list" || next === "ls") {
+        appendExchange(trimmed, colorHelp(colorId).split("\n"));
+        return;
+      }
+      if (next === "reset") {
+        setColor("default");
+        appendExchange(trimmed, ["text color → default"]);
+        return;
+      }
+      if (isCliColorId(next)) {
+        setColor(next);
+        appendExchange(trimmed, [`text color → ${next}`]);
+        return;
+      }
+      appendExchange(trimmed, [
+        `unknown color: ${next}`,
+        `try: ${CLI_COLORS.map((c) => c.id).join(", ")}`,
+      ]);
       return;
     }
 
-    const result = COMMANDS[resolvedCmd as CommandType];
-    
-    if (!result) {
-      setOutput(prev => [...prev, `$ ${cmd}`, `Command not found: ${cmd}. Type "help" for available commands.`, '']);
+    const handler = COMMANDS[resolved];
+    if (!handler) {
+      appendExchange(trimmed, [
+        `command not found: ${command}`,
+        'try "help"',
+      ]);
       return;
     }
 
-    const response = typeof result === 'function' ? result() : result;
-    setOutput(prev => [...prev, `$ ${cmd}`, response, '']);
+    const response = typeof handler === "function" ? handler() : handler;
+    appendExchange(trimmed, response.split("\n"));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim()) return;
-    
-    setCommandHistory(prev => [input, ...prev]);
+    setHistory((prev) => [input, ...prev]);
     setHistoryIndex(-1);
-    handleCommand(input);
-    setInput('');
+    runCommand(input);
+    setInput("");
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowUp') {
+    if (e.key === "ArrowUp") {
       e.preventDefault();
-      if (historyIndex < commandHistory.length - 1) {
-        const newIndex = historyIndex + 1;
-        setHistoryIndex(newIndex);
-        setInput(commandHistory[newIndex]);
+      if (historyIndex < history.length - 1) {
+        const next = historyIndex + 1;
+        setHistoryIndex(next);
+        setInput(history[next]);
       }
-    } else if (e.key === 'ArrowDown') {
+    } else if (e.key === "ArrowDown") {
       e.preventDefault();
       if (historyIndex > 0) {
-        const newIndex = historyIndex - 1;
-        setHistoryIndex(newIndex);
-        setInput(commandHistory[newIndex]);
+        const next = historyIndex - 1;
+        setHistoryIndex(next);
+        setInput(history[next]);
       } else if (historyIndex === 0) {
         setHistoryIndex(-1);
-        setInput('');
+        setInput("");
       }
-    } else if (e.key === 'Tab') {
+    } else if (e.key === "Tab") {
       e.preventDefault();
-      const availableCommands = [...Object.keys(COMMANDS), ...Object.keys(ALIASES)];
-      const matches = availableCommands.filter(cmd => cmd.startsWith(input.toLowerCase()));
-      if (matches.length === 1) {
-        setInput(matches[0]);
+      const pool = [
+        ...Object.keys(COMMANDS),
+        ...Object.keys(ALIASES),
+        "color",
+        ...CLI_COLORS.map((c) => c.id),
+      ];
+      const matches = [...new Set(pool)].filter((c) =>
+        c.startsWith(input.toLowerCase().trim()),
+      );
+      if (matches.length === 1) setInput(matches[0]);
+      else if (input.toLowerCase().startsWith("color ")) {
+        const partial = input.slice(6).trim().toLowerCase();
+        const colorMatches = CLI_COLORS.map((c) => c.id).filter((c) =>
+          c.startsWith(partial),
+        );
+        if (colorMatches.length === 1) setInput(`color ${colorMatches[0]}`);
       }
+    } else if (e.key === "l" && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      setLines(bootLines(isMobile));
     }
   };
 
-  const copyToClipboard = async (text: string) => {
+  const copyLine = async (text: string) => {
+    if (
+      !text.trim() ||
+      text.startsWith("$") ||
+      text === SEP ||
+      text.startsWith("__ASCII")
+    ) {
+      return;
+    }
     try {
       await navigator.clipboard.writeText(text);
-      // Optional: Add some visual feedback
-      const button = document.activeElement as HTMLButtonElement;
-      if (button) {
-        const originalText = button.innerHTML;
-        button.innerHTML = 'Copied!';
-        setTimeout(() => {
-          button.innerHTML = originalText;
-        }, 1000);
-      }
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* ignore */
     }
   };
 
-  if (!isMounted) return null;
+  if (!mounted) {
+    return (
+      <div className="pt-2">
+        <Subheading>CLI</Subheading>
+        <div className="bg-muted/40 mt-6 h-[min(72vh,36rem)] animate-pulse rounded-md" />
+      </div>
+    );
+  }
+
+  const toast = (
+    <AnimatePresence mode="wait">
+      {copied ? (
+        <motion.div
+          key="cli-copy-toast"
+          initial={{ opacity: 0, scale: 0.85, filter: "blur(8px)" }}
+          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+          exit={{ opacity: 0, scale: 0.9, filter: "blur(6px)" }}
+          transition={SPRING_CONFIG}
+          className="pointer-events-none fixed inset-x-0 bottom-20 z-[200] mx-auto flex w-fit items-center gap-2 rounded-lg bg-gradient-to-b from-stone-600 to-neutral-900 px-4 py-3 text-sm text-white shadow-lg ring-1 ring-white/20 ring-offset-2 ring-offset-stone-700 ring-inset"
+        >
+          <Check className="size-3.5" strokeWidth={2.5} />
+          copied to clipboard
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
+  );
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className={`fixed inset-0 bg-zinc-900 ${jetbrainsMono.variable} font-mono overflow-hidden flex flex-col`}
-    >
-      {/* Back Button */}
-      <div className="absolute top-3 md:left-8 right-4 md:right-auto z-50">
-        <button
-          onClick={onGuiCommand}
-          className="group flex items-center gap-2 px-3 py-2 rounded-md 
-            bg-zinc-900/50 backdrop-blur-sm border border-zinc-800/50
-            text-zinc-400 hover:text-zinc-200 transition-all duration-300
-            hover:border-zinc-700/50 hover:bg-zinc-800/50
-            [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05)]
-            hover:[box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_0_12px_rgba(255,255,255,.1)]"
-          title="Back to GUI"
-        >
-          <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
-          <span className="hidden md:inline text-sm font-medium">Back</span>
-        </button>
-      </div>
+    <>
+      {createPortal(toast, document.body)}
 
-      {/* Terminal Content */}
-      <div className="flex-1 overflow-y-auto" ref={outputRef}>
-        <div className="max-w-3xl mx-auto p-4 md:px-8 space-y-4">
-          {output.map((line, i) => (
-            <div 
-              key={i} 
-              className="group relative whitespace-pre-wrap leading-relaxed selection:bg-blue-500/30"
-            >
-              <span className="text-zinc-200">
-                {line.startsWith('http') ? (
-                  <a 
-                    href={line} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-green-400 hover:text-green-300 [text-shadow:0_0_10px_theme(colors.green.400/40)] hover:[text-shadow:0_0_15px_theme(colors.green.400/60)] transition-all underline underline-offset-4"
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={SPRING_CONFIG}
+        className={cn("pt-2", jetbrainsMono.variable)}
+      >
+        <Subheading>CLI</Subheading>
+
+        <p className="text-foreground mt-3 max-w-xl text-base leading-relaxed">
+          A tiny terminal over the same portfolio. Type{" "}
+          <span className="font-mono text-[13px]">help</span>, recolor with{" "}
+          <span className="font-mono text-[13px]">color</span> — or hop back
+          with{" "}
+          <button
+            type="button"
+            onClick={onGuiCommand}
+            className="text-primary font-mono text-[13px] underline decoration-dotted underline-offset-4 transition-colors hover:decoration-solid"
+          >
+            gui
+          </button>
+          .
+        </p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ ...SPRING_CONFIG, delay: 0.06 }}
+          onClick={focusInput}
+          className={cn(
+            "mt-6 flex h-[min(72vh,38rem)] flex-col overflow-hidden rounded-md",
+            "border border-dashed border-foreground/15 bg-white/70 shadow-sm",
+            "dark:border-white/15 dark:bg-neutral-900/50",
+          )}
+          style={cliColorStyle}
+        >
+          <div className="border-foreground/10 flex items-center justify-between gap-3 border-b border-dashed px-3 py-2 text-[11px] tracking-wide">
+            <span className="text-foreground/40 shrink-0">karan.dev — bash</span>
+            <ColorSwatches value={colorId} onChange={setColor} />
+          </div>
+
+          <div
+            className={cn(
+              "min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 text-[12.5px] leading-relaxed md:px-4 md:text-[13px]",
+              "[-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            )}
+          >
+            <div>
+              {lines.map((line, i) => {
+                if (line === "__ASCII__" || line === "__ASCII_MOBILE__") {
+                  return (
+                    <AsciiBanner
+                      key={`ascii-${i}`}
+                      compact={line === "__ASCII_MOBILE__"}
+                    />
+                  );
+                }
+
+                if (line === SEP) {
+                  return (
+                    <div
+                      key={`sep-${i}`}
+                      className="my-3 border-t border-dashed"
+                      style={{
+                        borderColor:
+                          "color-mix(in oklab, var(--cli-text) 18%, transparent)",
+                      }}
+                      aria-hidden
+                    />
+                  );
+                }
+
+                const isCmd = line.startsWith("$");
+                const canCopy = !isCmd && Boolean(line.trim());
+
+                return (
+                  <motion.div
+                    key={`${i}-${line.slice(0, 24)}`}
+                    initial={{ opacity: 0, y: 3 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.18, ease: "easeOut" }}
+                    className={cn(
+                      "group relative break-words whitespace-pre-wrap",
+                      canCopy &&
+                        "hover:bg-foreground/[0.03] -mx-1 cursor-pointer rounded-sm px-1",
+                    )}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (canCopy) copyLine(line);
+                    }}
                   >
-                    {line}
-                  </a>
-                ) : (
-                  formatCommandLine(line, 'dark')
-                )}
-              </span>
-              {line.trim() && (
-                <button
-                  onClick={() => copyToClipboard(line)}
-                  className="absolute right-0 top-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                  title="Copy to clipboard"
-                >
-                  <Copy className="h-4 w-4" />
-                </button>
-              )}
+                    {isCmd ? (
+                      <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <Prompt />
+                        <span style={{ color: "var(--cli-text)" }}>
+                          {line.slice(2)}
+                        </span>
+                      </span>
+                    ) : (
+                      <span style={{ color: "var(--cli-text-muted)" }}>
+                        {linkify(line)}
+                      </span>
+                    )}
+
+                    {canCopy ? (
+                      <span
+                        className="absolute top-0.5 right-0 opacity-0 transition-opacity group-hover:opacity-100"
+                        style={{ color: "var(--cli-text-faint)" }}
+                      >
+                        <Copy className="size-3" />
+                      </span>
+                    ) : null}
+                  </motion.div>
+                );
+              })}
             </div>
-          ))}
-          <div ref={bottomRef} className="h-4" />
-          
-          {/* Terminal Input */}
-          <form onSubmit={handleSubmit} className="flex items-center group sticky bottom-0 bg-zinc-900/80 backdrop-blur-sm py-2">
-            <span className="text-fuchsia-500 [text-shadow:0_0_10px_theme(colors.fuchsia.500/40)] transition-all group-hover:[text-shadow:0_0_15px_theme(colors.fuchsia.500/60)]">
-              dev@karan:~
-            </span>
-            <span className="text-green-400">$</span>
+            <div ref={bottomRef} className="h-1" />
+          </div>
+
+          <form
+            onSubmit={handleSubmit}
+            onClick={(e) => e.stopPropagation()}
+            className="border-foreground/10 bg-background/80 flex items-center gap-2 border-t border-dashed px-3 py-2.5 backdrop-blur-sm md:px-4"
+          >
+            <Prompt />
             <input
               ref={inputRef}
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="flex-1 bg-transparent outline-none ml-2 text-zinc-200 caret-zinc-200 selection:bg-blue-500/30"
+              className="placeholder:text-foreground/25 min-w-0 flex-1 bg-transparent text-[12.5px] outline-none md:text-[13px]"
+              style={{
+                color: "var(--cli-text)",
+                caretColor: "var(--cli-caret)",
+              }}
+              placeholder="type a command…"
               autoFocus
               spellCheck={false}
               autoCapitalize="off"
               autoComplete="off"
               autoCorrect="off"
             />
+            <kbd
+              className="hidden shrink-0 text-[10px] tracking-wide sm:inline"
+              style={{ color: "var(--cli-text-faint)" }}
+            >
+              ↵
+            </kbd>
           </form>
-        </div>
-      </div>
-    </motion.div>
+        </motion.div>
+
+        <p className="text-foreground/35 mt-3 text-[11px] tracking-wide">
+          ctrl+l clear · tab complete · color &lt;name&gt;
+        </p>
+      </motion.div>
+    </>
   );
-} 
+}

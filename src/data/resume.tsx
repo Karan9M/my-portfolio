@@ -9,16 +9,16 @@ import MyClassMac from "../../public/images/myclass-mac.png";
 import AiLeadMac from "../../public/images/ailead-mac.png";
 
 export const DATA = {
-  name: "Karan Mavadiya 🧑‍💻",
+  name: "Karan Mavadiya",
   initials: "KM",
   url: "https://github.com/karan9m/my-resume",
   location: "Ahmedabad, India",
   locationLink: "https://www.google.com/maps/place/Ahmedabad",
   description:
-    "Full-Stack Product Engineer | Product engineer — shipping production-grade B2B SaaS at 3× speed 🚀",
+    "Full-Stack Product Engineer — shipping B2B SaaS and AI products end to end.",
   summary:
-    "High-velocity **Full-Stack Product Engineer** specializing in shipping production-grade B2B SaaS and AI-driven platforms. Currently contributing to **[Superkalam](https://superkalam.com/)** (YC-backed edtech), architecting their web learning platform, dashboards, leaderboards, and current affairs module. Leverages an AI-augmented workflow (Cursor, Claude, Copilot) to accelerate development cycles by **60%** – consistently shipping features in 2 days vs. standard 2-week sprints. Previously built and launched **[AiLeadz](https://www.aileadz.io/)** (250M+ verified contacts platform), **MaterialMate** (AI construction estimator with Qwen2.5-VL), and **MyClassGPT** (LLM-driven EdTech with RAG pipelines). Proven track record as sole architect and primary engineer on mission-critical systems with zero senior oversight. Seeking to build scalable products with early-stage teams remotely.",
-  avatarUrl: "/Avatar.png",
+    "Full-stack product engineer shipping B2B SaaS and AI products end to end. Currently building at Superkalam (YC-backed edtech). Previously shipped AiLeadz (250M+ contacts), MaterialMate, MyClassGPT, and SwiftUI.",
+  avatarUrl: "/profile-pic.jpeg",
   skills: [
     "TypeScript",
     "JavaScript",
@@ -166,10 +166,10 @@ export const DATA = {
       location: "Remote",
       title: "Product Engineering Intern",
       logoUrl: "/images/superkalam.png",
-      start: "April 2026",
+      start: "Apr 2026",
       end: "Present",
       description:
-        "Architected and engineered end-to-end features for YC-backed edtech platform; independently owned feature development, testing, and deployment across all product layers. Built comprehensive Learn module enabling interactive content delivery, progress tracking, personalized learning paths, and real-time engagement analytics. Engineered leaderboard system and dashboard infrastructure with real-time metrics, user performance visualization, and gamification analytics integrated into core platform. Developed Current Affairs module featuring content categorization engine, curation workflows, and seamless integration with main learning platform. Collaborated cross-functionally with product and design teams translating requirements into scalable, maintainable code; iterated based on user feedback and performance data.",
+        "Owning the web learning platform end-to-end — learn module, leaderboards, dashboards, and current affairs for a YC-backed edtech.",
     },
     {
       company: "SpeedMVPs",
@@ -179,9 +179,9 @@ export const DATA = {
       title: "Full-Stack Product Engineer (Core Team)",
       logoUrl: "/images/speedmvps.png",
       start: "Sept 2025",
-      end: "April 2026",
+      end: "Apr 2026",
       description:
-        "Sole architect and primary engineer for all high-complexity platform features — making system-design decisions, DB schema choices, and API contracts independently. Reduced feature delivery time by 60% through AI-augmented workflows (Cursor, Claude Dev, GitHub Copilot). Built and launched AiLeadz end-to-end — a B2B lead-gen SaaS with 250M+ verified contacts, AI-driven lead scoring, automated cold-email campaigns, and real-time analytics (featured on 47+ platforms, 4.9/5 rating). Engineered MaterialMate (M-Mate), an AI construction estimator integrating the Qwen2.5-VL vision model, a plumbing rules engine, and a PostgreSQL SKU matcher. Shipped MyClassGPT, an LLM-driven EdTech platform with a RAG pipeline serving contextual answers in under 1.5 seconds.",
+        "Sole architect on high-complexity features. Shipped AiLeadz, MaterialMate, and MyClassGPT. Cut delivery time ~60% with AI-augmented workflows.",
     },
     {
       company: "CodeBeautify",
@@ -193,7 +193,7 @@ export const DATA = {
       start: "2023",
       end: "2024",
       description:
-        "Optimized high-traffic developer utilities (JSON Formatter, XML Viewer, SQL Beautifier) used by thousands of developers globally — implementing performance improvements that measurably reduced page load times. Revamped UI/UX across multiple tools in collaboration with the design team, reducing user drop-off and improving overall task completion rates.",
+        "Optimized high-traffic developer tools (JSON Formatter, XML Viewer, SQL Beautifier) used by thousands globally, and revamped UI/UX to cut drop-off and improve task completion.",
     },
   ],
   education: [

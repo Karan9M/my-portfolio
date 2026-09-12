@@ -4,14 +4,14 @@ import { DATA } from "@/data/resume";
 import fs from 'fs';
 import path from 'path';
 
-const baseUrl = 'https://mekaran.vercel.app/';
+const baseUrl = 'https://karan9.tech/';
 
 export const revalidate = 86400; // Revalidate once per day
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Get all blog posts
   const posts = await getBlogPosts();
-  
+
   // Get file modification dates for static pages
   const getFileModDate = (filePath: string) => {
     try {

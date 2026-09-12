@@ -47,7 +47,7 @@ jobs:
           echo "$RESP" | python -c "import json,sys; d=json.load(sys.stdin); print(d); exit(0 if d.get('ok') else 1)"
 
       # Optional: TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID → notify on each new post (see scripts/generate_blog.py)
-      # Optional: SITE_URL → public blog base (default https://mekaran.vercel.app)
+      # Optional: SITE_URL → public blog base (default https://karan9.tech)
       - name: ✍️ Generate blog post
         id: generate
         env:

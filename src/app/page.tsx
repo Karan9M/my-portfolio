@@ -1,25 +1,18 @@
-import { Icons } from "@/components/icons";
-import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { ProjectCard } from "@/components/project-card";
-import { ResumeCard } from "@/components/resume-card";
+import { DottedSeparator } from "@/components/dotted-separator";
+import { HeroAbout } from "@/components/sections/hero-about";
+import { WorkSection } from "@/components/sections/work-section";
+import { SkillsSection } from "@/components/sections/skills-section";
+import { ProjectsSection } from "@/components/sections/projects-section";
+import { BlogSection } from "@/components/sections/blog-section";
+import { ConnectSection } from "@/components/sections/connect-section";
+import { EducationSection } from "@/components/sections/education-section";
 import { PersonSchema } from "@/components/schema/person-schema";
-import { BlogSkeleton } from "@/components/skeletons/blog-skeleton";
 import { GithubContributionsDynamic } from "@/components/github-contributions-dynamic";
-import { HackathonSkeleton } from "@/components/skeletons/hackathon-skeleton";
-import { ProjectSkeleton } from "@/components/skeletons/project-skeleton";
-import { SocialIconLink } from "@/components/social-icon-link";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { RainbowButton } from "@/components/ui/rainbow-button";
-import ShinyButton from "@/components/ui/shiny-button";
+import { Subheading } from "@/components/subheading";
+import { SiteFooter } from "@/components/site-footer";
+import { getBlogPosts } from "@/data/blog";
 import { DATA } from "@/data/resume";
 import { Metadata } from "next";
-import dynamic from "next/dynamic";
-import Link from "next/link";
-import Markdown from "react-markdown";
-
-const BLUR_FADE_DELAY = 0.04;
 
 export const metadata: Metadata = {
   title: DATA.name,
@@ -31,7 +24,7 @@ export const metadata: Metadata = {
     siteName: DATA.name,
     images: [
       {
-        url: "https://mekaran.vercel.app/portfolio.png",
+        url: "https://karan9.tech/portfolio.png",
         width: 1200,
         height: 630,
         alt: `${DATA.name}'s Portfolio`,
@@ -44,347 +37,74 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: DATA.name,
     description: DATA.summary,
-    creator: "@" + "Star_Knight12",
-    images: ["https://mekaran.vercel.app/portfolio.png"],
+    creator: "@karandotcom",
+    images: ["https://karan9.tech/portfolio.png"],
   },
 };
 
-const BlogCard = dynamic(
-  () => import("@/components/blog-card").then((mod) => mod.BlogCard),
-  {
-    ssr: true,
-    loading: () => <BlogSkeleton />,
-  }
-);
+export default async function Page() {
+  // Load blog posts — sorted newest first
+  const allPosts = await getBlogPosts();
+  const posts = allPosts
+    .map((p) => ({
+      title: p.metadata.title,
+      publishedAt: p.metadata.publishedAt,
+      summary: p.metadata.summary,
+      slug: p.slug,
+    }))
+    .sort(
+      (a, b) =>
+        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+    );
 
-const ProjectCardDynamic = dynamic(
-  () => import("@/components/project-card").then((mod) => mod.ProjectCard),
-  {
-    ssr: true,
-    loading: () => <ProjectSkeleton />,
-  }
-);
-
-const HackathonCardDynamic = dynamic(
-  () => import("@/components/hackathon-card").then((mod) => mod.HackathonCard),
-  {
-    ssr: true,
-    loading: () => <HackathonSkeleton />,
-  }
-);
-
-export default function Page() {
   return (
     <>
-      <main className="flex flex-col min-h-[100dvh] space-y-10">
-        <PersonSchema />
-        <section id="hero">
-          <div className="mx-auto w-full max-w-2xl space-y-8">
-            <div className="gap-2 flex justify-between">
-              <div className="flex-col flex flex-1 space-y-1.5">
-                <BlurFadeText
-                  delay={BLUR_FADE_DELAY}
-                  className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-                  yOffset={8}
-                  text={`Hi, I'm ${DATA.name.split(" ")[0]} 🧑‍💻`}
-                />
-                <BlurFadeText
-                  className="max-w-[600px] md:text-xl"
-                  delay={BLUR_FADE_DELAY}
-                  text={DATA.description}
-                />
-              </div>
-              <BlurFade delay={BLUR_FADE_DELAY}>
-                <div className="profile-wrapper">
-                  <Avatar className="size-28 relative z-10">
-                    <AvatarImage
-                      alt={DATA.name}
-                      src={DATA.avatarUrl}
-                      width={112}
-                      height={112}
-                      loading="eager"
-                    />
-                    <AvatarFallback>{DATA.initials}</AvatarFallback>
-                  </Avatar>
-                </div>
-              </BlurFade>
-            </div>
-          </div>
-        </section>
+      <PersonSchema />
 
-        <section id="about">
-          <BlurFade delay={BLUR_FADE_DELAY * 3}>
-            <h2 className="text-xl font-bold">About</h2>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <Markdown className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert">
-              {DATA.summary}
-            </Markdown>
-          </BlurFade>
-        </section>
+      {/* About / Hero */}
+      <HeroAbout />
 
-        <section id="connect">
-          <BlurFade delay={BLUR_FADE_DELAY * 4.5}>
-            <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <h2 className="text-xl font-bold">Let's collaborate 🤝🏻</h2>
-                <a href="/resume/Karan_Mavadiya_Product_Engineer.pdf" target="_blank" rel="noopener noreferrer">
-                  <RainbowButton className="px-4 py-2 text-sm font-bold h-9">
-                    View full resume
-                  </RainbowButton>
-                </a>
-              </div>
-              <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2 pt-2">
-                {Object.entries(DATA.contact.social).map(
-                  ([name, social], idx) => (
-                    <SocialIconLink
-                      key={name}
-                      name={name}
-                      url={social.url}
-                      icon={<social.icon />}
-                      delay={BLUR_FADE_DELAY * 5 + idx * 0.05}
-                    />
-                  )
-                )}
-              </div>
-            </div>
-          </BlurFade>
-        </section>
+      <DottedSeparator className="my-10" />
 
-        <section id="skills">
-          <div className="flex min-h-0 flex-col gap-y-3">
-            <BlurFade delay={BLUR_FADE_DELAY * 9}>
-              <h2 className="text-xl font-bold">Skills</h2>
-            </BlurFade>
-            <div className="flex flex-wrap gap-1">
-              {DATA.skills.map((skill, id) => (
-                <BlurFade
-                  key={skill}
-                  delay={BLUR_FADE_DELAY * 10 + id * 0.05}
-                >
-                  <Badge key={skill}>{skill}</Badge>
-                </BlurFade>
-              ))}
-            </div>
-          </div>
-        </section>
+      {/* Work Experience */}
+      <WorkSection />
 
-        <section id="work">
-          <div className="flex min-h-0 flex-col gap-y-3">
-            <BlurFade delay={BLUR_FADE_DELAY * 11}>
-              <h2 className="text-xl font-bold">Work Experience</h2>
-            </BlurFade>
-            {DATA.work.map((job, id) => (
-              <BlurFade
-                key={job.company + job.start}
-                delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-              >
-                <ResumeCard
-                  href={job.href}
-                  logoUrl={job.logoUrl}
-                  altText={job.company}
-                  title={job.company}
-                  subtitle={job.title}
-                  badges={job.badges}
-                  period={`${job.start} - ${job.end}`}
-                  description={job.description}
-                />
-              </BlurFade>
-            ))}
-          </div>
-        </section>
+      <DottedSeparator className="my-10" />
 
-        <section id="blogs">
-          <div className="flex min-h-0 flex-col gap-y-3">
-            <BlurFade delay={BLUR_FADE_DELAY * 9}>
-              <h2 className="text-xl font-bold">Recent Blog Posts</h2>
-            </BlurFade>
-            <BlurFade delay={BLUR_FADE_DELAY * 10}>
-              <div className="flex flex-col space-y-4">
-                <BlogCard
-                  post={{
-                    title: "Is Computer Science Saturated?",
-                    publishedAt: "2024-06-18",
-                    summary: "Blogs are preparing to launch. Stay tuned!",
-                    slug: "hello-world",
-                  }}
-                />
-                <BlogCard
-                  post={{
-                    title: "How to use Cursor AI IDE pro for Free ?",
-                    publishedAt: "2025-04-09",
-                    summary:
-                      "A comprehensive guide explaining how to use Cursor for free",
-                    slug: "cursor-free",
-                  }}
-                />
-                <Link href="/blog" className="mt-4 block">
-                  <RainbowButton className="w-full sm:w-[160px] px-4 py-2 group transition-all duration-300 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] font-bold text-sm">
-                    Read More Blogs
-                  </RainbowButton>
-                </Link>
-              </div>
-            </BlurFade>
-          </div>
-        </section>
+      {/* Skills */}
+      <SkillsSection />
 
-        <section id="contributions">
-          <BlurFade delay={BLUR_FADE_DELAY * 10}>
-            <h2 className="text-xl font-bold">GitHub Contributions</h2>
-            <GithubContributionsDynamic />
-          </BlurFade>
-        </section>
+      <DottedSeparator className="my-10" />
 
-        <section id="projects">
-          <div className="flex min-h-0 flex-col gap-y-3">
-            <BlurFade delay={BLUR_FADE_DELAY * 7}>
-              <h2 className="text-xl font-bold">Featured Projects</h2>
-            </BlurFade>
-            <BlurFade delay={BLUR_FADE_DELAY * 8}>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {DATA.projects.slice(0, 4).map((project) => (
-                  <div
-                    key={project.title}
-                    className="relative overflow-hidden rounded-xl"
-                  >
-                    <ProjectCard
-                      {...project}
-                      tags={Array.from(project.technologies)}
-                    />
-                  </div>
-                ))}
-              </div>
-              <Link href="/projects" className="mt-4 block">
-                <ShinyButton className="w-full sm:w-auto group transition-all duration-300 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] font-semibold">
-                  View All Projects →
-                </ShinyButton>
-              </Link>
-            </BlurFade>
-          </div>
-        </section>
+      {/* Projects */}
+      <ProjectsSection />
 
-        {/* <section id="hackathons">
-          <div className="space-y-12 w-full py-12">
-            <BlurFade delay={BLUR_FADE_DELAY * 13}>
-              <div className="flex flex-col items-center justify-center space-y-4 text-center">
-                <div className="space-y-2">
-                  <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                    Hackathons
-                  </div>
-                  <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                    I like building things
-                  </h2>
-                  <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                    During my college years, I participated in some hackathons.
-                  </p>
-                </div>
-              </div>
-            </BlurFade>
-            <BlurFade delay={BLUR_FADE_DELAY * 14}>
-              <ul className="mb-4 ml-4 divide-y divide-dashed border-l">
-                {DATA.hackathons.map((project, id) => (
-                  <BlurFade
-                    key={project.title + project.dates}
-                    delay={BLUR_FADE_DELAY * 15 + id * 0.05}
-                  >
-                    <HackathonCardDynamic
-                      title={project.title}
-                      description={project.description}
-                      location={project.location}
-                      dates={project.dates}
-                      image={project.image}
-                      links={project.links}
-                    />
-                  </BlurFade>
-                ))}
-              </ul>
-            </BlurFade>
-          </div>
-        </section> */}
+      <DottedSeparator className="my-10" />
 
-        <section id="education">
-          <div className="flex min-h-0 flex-col gap-y-3">
-            <BlurFade delay={BLUR_FADE_DELAY * 7}>
-              <h2 className="text-xl font-bold">Education</h2>
-            </BlurFade>
-            {DATA.education.map((education, id) => (
-              <BlurFade
-                key={education.school}
-                delay={BLUR_FADE_DELAY * 8 + id * 0.05}
-              >
-                <ResumeCard
-                  key={education.school}
-                  href={education.href}
-                  logoUrl={education.logoUrl}
-                  altText={education.school}
-                  title={education.school}
-                  subtitle={education.degree}
-                  period={`${education.start} - ${education.end}`}
-                />
-              </BlurFade>
-            ))}
-          </div>
-        </section>
+      {/* Blog */}
+      <BlogSection posts={posts} />
 
-        <section id="contact">
-          <BlurFade delay={BLUR_FADE_DELAY * 16}>
-            <div className="space-y-4">
-              <h2 className="text-xl font-bold">Contact</h2>
+      <DottedSeparator className="my-10" />
 
-              <p className="text-muted-foreground">
-                Always open to discussing new projects, creative ideas, or
-                opportunities to be part of your visions. Feel free to reach
-                out!
-              </p>
+      {/* GitHub Contributions */}
+      <section>
+        <Subheading>Contributions</Subheading>
+        <GithubContributionsDynamic />
+      </section>
 
-              <div className="mt-6 space-y-4">
-                <a
-                  href="mailto:karanmavadiya38@gmail.com"
-                  className="flex items-center gap-2 underline underline-offset-4 hover:opacity-70 transition-opacity"
-                >
-                  <Icons.email className="size-4" />
-                  karanmavadiya38@gmail.com
-                </a>
+      <DottedSeparator className="my-10" />
 
-                <a
-                  href={DATA.contact.social.X.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-foreground text-background hover:opacity-90 transition-opacity"
-                >
-                  <DATA.contact.social.X.icon className="size-4" />
-                  Connect on X
-                </a>
-              </div>
-            </div>
-          </BlurFade>
-        </section>
-        <footer className="mt-20 border-t py-8">
-          <BlurFade delay={BLUR_FADE_DELAY * 15}>
-            <div className="container mx-auto px-4">
-              <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-                <div className="text-sm text-muted-foreground space-y-2">
-                  <p>
-                    © {new Date().getFullYear()} {DATA.name}. All rights
-                    reserved.
-                  </p>
-                  <p>
-                    Code available @
-                    <a
-                      href="https://github.com/karan9m/my-portfolio"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline hover:text-foreground"
-                    >
-                      GitHub
-                    </a>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </BlurFade>
-        </footer>
-      </main>
+      {/* Education */}
+      <EducationSection />
+
+      <DottedSeparator className="my-10" />
+
+      {/* Connect / Socials */}
+      <ConnectSection />
+
+      <DottedSeparator className="my-10" />
+
+      <SiteFooter />
     </>
   );
 }

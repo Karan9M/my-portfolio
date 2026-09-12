@@ -5,7 +5,7 @@ export function JsonLd() {
     name: 'Prasenjit Nayak',
     givenName: 'Prasenjit',
     familyName: 'Nayak',
-    url: 'https://mekaran.vercel.app/',
+    url: 'https://karan9.tech/',
     jobTitle: 'Full Stack Developer',
     worksFor: {
       '@type': 'Organization',

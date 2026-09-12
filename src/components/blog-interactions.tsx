@@ -1,56 +1,54 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Button } from './ui/button';
-import { Share2 } from 'lucide-react';
+import { useState } from "react";
+import { cn } from "@/lib/utils";
 
 interface BlogInteractionsProps {
-  slug: string;  // Keep slug for future use if needed
+  slug: string;
 }
 
 export function BlogInteractions({ slug }: BlogInteractionsProps) {
-  const [isSharing, setIsSharing] = useState(false);
-  const [copySuccess, setCopySuccess] = useState<string>('');
-  const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
-  const title = typeof document !== 'undefined' ? document.title : '';
+  const [label, setLabel] = useState("Share this post →");
+  const [busy, setBusy] = useState(false);
 
   const handleShare = async () => {
-    setIsSharing(true);
+    if (busy) return;
+    setBusy(true);
+    const shareUrl =
+      typeof window !== "undefined"
+        ? window.location.href
+        : `https://example.com/blog/${slug}`;
+    const title = typeof document !== "undefined" ? document.title : "";
+
     try {
-      if (navigator.share) {
-        await navigator.share({
-          title,
-          url: shareUrl,
-        });
+      if (typeof navigator !== "undefined" && navigator.share) {
+        await navigator.share({ title, url: shareUrl });
+        setLabel("Shared →");
       } else {
         await navigator.clipboard.writeText(shareUrl);
-        setCopySuccess('Link copied!');
-        setTimeout(() => setCopySuccess(''), 2000);
+        setLabel("Link copied →");
       }
-    } catch (error) {
-      console.error('Error sharing:', error);
+      window.setTimeout(() => setLabel("Share this post →"), 2000);
+    } catch {
+      /* user cancelled / unsupported */
     } finally {
-      setIsSharing(false);
+      setBusy(false);
     }
   };
 
   return (
-    <div className="flex items-center gap-4 mt-8 mb-24 md:mb-8">
-      <Button
+    <div className="mb-8 flex items-center gap-3 pt-2 md:mb-4">
+      <button
+        type="button"
         onClick={handleShare}
-        disabled={isSharing}
-        variant="outline"
-        size="sm"
-        className="flex items-center gap-2"
+        disabled={busy}
+        className={cn(
+          "text-foreground/40 hover:text-foreground/70 font-mono text-xs transition-colors",
+          "disabled:opacity-50",
+        )}
       >
-        <Share2 className="w-4 h-4" />
-        <span>{isSharing ? 'Sharing...' : 'Share'}</span>
-      </Button>
-      {copySuccess && (
-        <span className="text-sm text-green-600 dark:text-green-400">
-          {copySuccess}
-        </span>
-      )}
+        {label}
+      </button>
     </div>
   );
 }
