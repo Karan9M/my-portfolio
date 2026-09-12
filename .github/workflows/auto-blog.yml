@@ -2,9 +2,8 @@ name: 🤖 Auto Blog Generator
 
 on:
   schedule:
-    # Runs at 7:30 AM IST (2:00 UTC) and 7:30 PM IST (14:00 UTC)
-    - cron: "0 2 * * *"
-    - cron: "0 14 * * *"
+    # Runs at 7:30 AM IST (2:00 UTC) on Wednesdays and Saturdays
+    - cron: "0 2 * * 3,6"
   # Allow manual trigger from GitHub Actions tab
   workflow_dispatch:
 
