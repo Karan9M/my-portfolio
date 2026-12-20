@@ -1,0 +1,392 @@
+.badge-stage .profile-card {
+  perspective: 1200px;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  --surface: linear-gradient(125deg, #303031, #111113 38%, #171719 70%, #353537);
+  --pc-shade: #0006;
+  --pc-blend: color-dodge;
+  --pc-holo-filter: hue-rotate(0deg);
+  --pc-sheen: #ffffff28;
+  --chip: #1c1c1ee6;
+  --outline: #ffffff35;
+  --shadow: 0 38px 55px -20px #000b, 0 10px 20px -8px #0009;
+  --dots-color: #e5e5e6;
+}
+
+:root:not(.dark) .badge-stage .profile-card {
+  --surface: linear-gradient(120deg,#fff, #f2f2ef 66%, #d9d9d6);
+  --pc-shade: #14141420;
+  --pc-blend: multiply;
+  --pc-holo-filter: invert(1) hue-rotate(180deg);
+  --pc-sheen: #ffffff90;
+  --chip: #fafaf8ee;
+  --outline: #15151035;
+  --shadow: 0 35px 55px -20px #23251b44, 0 10px 20px -8px #20201233;
+  --dots-color: #252520;
+}
+
+.badge-stage .flip-target, .badge-stage .card-tilt, .badge-stage .card-turn, .badge-stage .profile-card__body {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.badge-stage .flip-target { cursor: inherit; }
+
+.badge-stage .card-tilt, .badge-stage .card-turn {
+  transform-style: preserve-3d;
+  transform-origin: 50% 8cqw;
+  pointer-events: none;
+}
+
+.badge-stage .profile-card__body {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  --pc-light-x: var(--pc-pointer-x);
+  --pc-light-y: var(--pc-pointer-y);
+  --pc-holo-gain: .9;
+  --pc-holo-detail: 1;
+  --pc-pattern: radial-gradient(circle, #000 1px, transparent 1.5px);
+  --pc-pattern-size: 6px 6px;
+}
+
+.badge-stage .back { transform: rotateY(180deg); }
+
+.badge-stage .contacts {
+  position: absolute;
+  inset: 12.5% 7% auto;
+  font: 600 5cqw/1.15 var(--font-display), sans-serif;
+  letter-spacing: -.025em;
+  z-index: 1;
+}
+
+.badge-stage .contacts h2 {
+  font: 700 16.5cqw/.92 var(--font-display), sans-serif;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  margin-left: -.75cqw;
+}
+
+.badge-stage .back:not([inert]) .contacts :is(a, button) {
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.badge-stage .contacts :focus-visible {
+  outline-width: 2px;
+  outline-offset: 1px;
+  border-radius: 1.25cqw;
+}
+
+.badge-stage .email-row, .badge-stage .contacts li a {
+  display: flex;
+  align-items: center;
+  gap: 2.7cqw;
+}
+
+.badge-stage .email-row {
+  color: var(--badge-accent);
+  position: relative;
+  margin-block: .5cqw 3cqw;
+  font-size: 4.65cqw;
+  letter-spacing: -.04em;
+  justify-content: space-between;
+}
+
+.badge-stage .email-row a {
+  padding-block: 3cqw;
+  user-select: text;
+}
+
+.badge-stage .email-row button {
+  display: grid;
+  place-items: center;
+  width: max(36px, 12cqw);
+  height: 13cqw;
+  margin-right: -2.8cqw;
+}
+
+.badge-stage .copy-status {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.badge-stage .copy-status:not(:empty) {
+  transform: translateY(-42%);
+  font-size: max(11px, 3.6cqw);
+  border-radius: 1.5cqw;
+  background: var(--ink);
+  color: var(--page);
+  padding: .65cqw 1.5cqw;
+}
+
+.badge-stage .contacts li a {
+  height: 13.8cqw;
+  border-top: 1px solid var(--line);
+  transition: color .15s, background-color .15s;
+}
+
+.badge-stage .contacts li span {
+  margin-left: auto;
+  font-size: .82em;
+  font-weight: 500;
+  color: var(--badge-muted);
+}
+
+.badge-stage .contacts li svg:last-child { color: var(--badge-accent); }
+.badge-stage .contacts li a:active { background: var(--line); }
+
+@media (hover: hover) {
+  .badge-stage .contacts li a:hover { color: var(--badge-accent); }
+  .badge-stage .email-row a:hover { text-decoration: underline; }
+  .badge-stage .email-row button:hover { color: var(--ink); }
+}
+
+.badge-stage .profile-card__body::before, .badge-stage .rim, .badge-stage .profile-card__sheen, .badge-stage .profile-card__holo, .badge-stage .profile-card__glare, .badge-stage .profile-card__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.badge-stage .profile-card__body::before {
+  content: "";
+  background: var(--pc-grain);
+  opacity: .12;
+  mix-blend-mode: soft-light;
+}
+
+.badge-stage .rim {
+  box-shadow: inset 0 0 0 1px #ffffff26, inset 1px 1px 1px #fff5, inset 0 0 4px #ffffff45, inset -1px -2px 3px #0003;
+  border: 1px solid var(--line);
+}
+
+.badge-stage .eyelet {
+  position: absolute;
+  top: 8cqw;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8cqw;
+  height: 4.2cqw;
+  border-radius: 3cqw;
+  background: #060606;
+  box-shadow: inset 0 2px 3px #000, 0 1px 1px #fff6, 0 -1px 2px #000c;
+}
+
+.badge-stage .star {
+  position: absolute;
+  color: var(--badge-accent);
+  right: 7%;
+  top: 13.2%;
+  width: 11.2%;
+}
+
+.badge-stage .profile-card .printed-name {
+  position: absolute;
+  top: 11.4%;
+  left: 5.4%;
+  font-size: 16.7cqw;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: .96;
+  letter-spacing: -.029em;
+  width: 90%;
+}
+
+.badge-stage .role {
+  position: absolute;
+  top: 37%;
+  left: 6.55%;
+  font: 600 5cqw/1.2 var(--font-display), sans-serif;
+  color: var(--badge-accent);
+  letter-spacing: -.04em;
+}
+
+.badge-stage .profile-card__photo {
+  position: absolute;
+  top: 30.8%;
+  left: 28%;
+  width: 114%;
+  max-width: none;
+  filter: grayscale(1) contrast(1.14) brightness(.96);
+  transform: translate3d(var(--pc-shift-x), var(--pc-shift-y), 0);
+}
+
+.badge-stage .skills {
+  display: grid;
+  justify-items: start;
+  gap: 2.35cqw;
+  position: absolute;
+  top: 50%;
+  left: 6.6%;
+  font: 550 4.05cqw/1 var(--font-display), sans-serif;
+  letter-spacing: -.025em;
+}
+
+.badge-stage .skills li {
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+  padding: 1.95cqw 3.35cqw 1.95cqw 2.8cqw;
+  border: 1px solid var(--outline);
+  border-radius: 9cqw;
+  background: var(--chip);
+}
+
+.badge-stage .front::after, .badge-stage .back::after {
+  content: "";
+  position: absolute;
+  bottom: -1%;
+  height: 22%;
+  width: 47%;
+  background: radial-gradient(circle, var(--dots-color) 20%, transparent 25%) 0 0 / 4cqw 4cqw;
+  mask-image: radial-gradient(ellipse at bottom left, black, transparent 71%);
+}
+.badge-stage .front::after { left: -1%; }
+.badge-stage .back::after {
+  height: 10%;
+  right: -1%;
+  scale: -1 1;
+  opacity: .55;
+}
+
+.badge-stage .profile-card {
+  --pc-grain: url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27500%27%20height%3D%27500%27%3E%3Cfilter%20id%3D%27g%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%20color-interpolation-filters%3D%27sRGB%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270.55%200%200%200%20-0.24%200.55%200%200%200%20-0.24%200.55%200%200%200%20-0.24%200%200%200%200%201%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23g%29%27%2F%3E%3C%2Fsvg%3E);
+}
+
+.badge-stage .profile-card__sheen {
+  background: radial-gradient(
+    farthest-corner circle at calc(var(--pc-light-x) - 10px) calc(var(--pc-light-y) - 10px),
+    var(--pc-sheen) 0%,
+    transparent 55%
+  );
+  opacity: calc(var(--pc-holo) * var(--pc-active));
+}
+
+.badge-stage .profile-card__holo {
+  --pc-spectrum: repeating-linear-gradient(
+    0deg,
+    hsl(2, 100%, 73%) 5%,
+    hsl(53, 100%, 69%) 10%,
+    hsl(93, 100%, 69%) 15%,
+    hsl(176, 100%, 76%) 20%,
+    hsl(228, 100%, 74%) 25%,
+    hsl(260, 100%, 76%) 30%,
+    hsl(2, 100%, 73%) 35%
+  );
+  --pc-bars: repeating-linear-gradient(
+    -45deg,
+    #0e152e 0%,
+    hsl(180, 10%, 60%) 3.8%,
+    hsl(180, 29%, 66%) 4.5%,
+    hsl(180, 10%, 60%) 5.2%,
+    #0e152e 10%,
+    #0e152e 12%
+  );
+  --pc-falloff: radial-gradient(
+    farthest-corner circle at var(--pc-pointer-x) var(--pc-pointer-y),
+    hsla(0, 0%, 0%, 0.1) 12%,
+    hsla(0, 0%, 0%, 0.15) 20%,
+    hsla(0, 0%, 0%, 0.25) 120%
+  );
+  background-image: var(--pc-spectrum), var(--pc-bars), var(--pc-falloff);
+  background-position:
+    0 var(--pc-band-y),
+    var(--pc-band-x) var(--pc-band-y),
+    center;
+  background-size:
+    500% 500%,
+    300% 300%,
+    200% 200%;
+  background-blend-mode: color, hard-light;
+  mix-blend-mode: var(--pc-blend);
+  filter: brightness(calc(0.66 + 0.19 * var(--pc-active))) contrast(calc(1.33 + 0.17 * var(--pc-active)))
+    saturate(calc(0.33 + 0.17 * var(--pc-active))) var(--pc-holo-filter);
+  opacity: calc(var(--pc-holo) * var(--pc-holo-gain) * (0.5 + 0.5 * var(--pc-active)));
+  -webkit-mask-image: var(--pc-pattern);
+  -webkit-mask-size: var(--pc-pattern-size);
+  -webkit-mask-position: calc(50% - var(--pc-shift-x) * 1.5) calc(65% - var(--pc-shift-y) * 1.5);
+  -webkit-mask-repeat: repeat;
+  mask-image: var(--pc-pattern);
+  mask-size: var(--pc-pattern-size);
+  mask-position: calc(50% - var(--pc-shift-x) * 1.5) calc(65% - var(--pc-shift-y) * 1.5);
+  mask-repeat: repeat;
+}
+
+.badge-stage .profile-card__holo-glow,
+.badge-stage .profile-card__holo-shift {
+  position: absolute;
+  inset: 0;
+  opacity: calc(var(--pc-active) * var(--pc-holo-detail));
+}
+
+.badge-stage .profile-card__holo-glow {
+  background-image:
+    linear-gradient(
+      45deg,
+      hsl(176, 100%, 76%),
+      hsl(228, 100%, 74%),
+      hsl(260, 100%, 76%),
+      hsl(2, 100%, 73%),
+      hsl(53, 100%, 69%),
+      hsl(93, 100%, 69%)
+    ),
+    radial-gradient(circle at var(--pc-pointer-x) var(--pc-pointer-y), hsl(0, 0%, 70%) 0%, hsla(0, 0%, 30%, 0.2) 90%),
+    var(--pc-grain);
+  background-size:
+    250% 250%,
+    100% 100%,
+    220px 220px;
+  background-position:
+    var(--pc-pointer-x) var(--pc-pointer-y),
+    center,
+    0 0;
+  background-blend-mode: color-dodge;
+  filter: brightness(calc(2 - var(--pc-reach))) contrast(calc(var(--pc-reach) + 2))
+    saturate(calc(0.5 + var(--pc-reach)));
+  mix-blend-mode: luminosity;
+}
+
+.badge-stage .profile-card__holo-shift {
+  background-image: var(--pc-spectrum), var(--pc-bars), var(--pc-falloff);
+  background-position:
+    0 var(--pc-band-y),
+    calc(var(--pc-band-x) * 0.4) calc(var(--pc-band-y) * 0.5),
+    center;
+  background-size:
+    200% 300%,
+    700% 700%,
+    100% 100%;
+  background-blend-mode: color, hard-light;
+  mix-blend-mode: difference;
+  filter: brightness(0.8) contrast(1.5);
+}
+
+.badge-stage .profile-card__glare {
+  background: radial-gradient(
+    farthest-corner circle at var(--pc-light-x) var(--pc-light-y),
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.36) 20%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  mix-blend-mode: overlay;
+  opacity: calc(var(--pc-glare) * var(--pc-active));
+}
+
+.badge-stage .profile-card__shade {
+  background: radial-gradient(
+    farthest-corner circle at var(--pc-light-x) var(--pc-light-y),
+    transparent 30%,
+    var(--pc-shade) 100%
+  );
+  opacity: calc(var(--pc-glare) * var(--pc-tilt));
+}

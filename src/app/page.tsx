@@ -1,4 +1,5 @@
 import { DottedSeparator } from "@/components/dotted-separator";
+import { HomeCard } from "@/components/hanging-card/home-card";
 import { HeroAbout } from "@/components/sections/hero-about";
 import { WorkSection } from "@/components/sections/work-section";
 import { SkillsSection } from "@/components/sections/skills-section";
@@ -60,6 +61,7 @@ export default async function Page() {
   return (
     <>
       <PersonSchema />
+      <HomeCard />
 
       {/* About / Hero */}
       <HeroAbout />

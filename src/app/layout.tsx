@@ -136,11 +136,13 @@ export default function RootLayout({
           >
             <TooltipProvider delayDuration={0}>
               <ScrollProgress />
-              <TopNavbar />
-              <main className="mx-auto max-w-2xl px-4 pb-32">
-                {children}
-              </main>
-              <Navbar />
+              <div className="portfolio-shell">
+                <TopNavbar />
+                <main className="mx-auto max-w-2xl px-4 pb-32">
+                  {children}
+                </main>
+                <Navbar />
+              </div>
             </TooltipProvider>
           </ThemeProvider>
         </body>

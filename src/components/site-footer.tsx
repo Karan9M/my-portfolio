@@ -93,13 +93,13 @@ export function SiteFooter() {
     <footer className="my-8 flex flex-col items-center gap-4 pb-10">
       <KaranSignature />
       <div className="flex flex-col items-center gap-1.5">
-        <p className="text-foreground/40 text-center text-sm text-balance">
+        <div className="text-foreground/40 text-center text-sm text-balance">
           Built by yours truly. Here&apos;s the{" "}
           <LinkPreview url="https://github.com/karan9m/my-portfolio">
             code
           </LinkPreview>
           .
-        </p>
+        </div>
         <p className="text-foreground/40 text-center text-sm text-balance">
           © {new Date().getFullYear()} Karan Mavadiya
         </p>

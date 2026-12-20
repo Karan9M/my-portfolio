@@ -28,7 +28,7 @@ export function ProjectLink({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "group flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-2",
+        "portfolio-row group flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-2",
         className,
       )}
     >

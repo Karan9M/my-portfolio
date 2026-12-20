@@ -89,7 +89,7 @@ const items: ConnectItem[] = [
 ];
 
 const rowClass =
-  "group flex w-full flex-col items-start gap-1 text-left md:flex-row md:items-center md:gap-2";
+  "portfolio-row group flex w-full flex-col items-start gap-1 text-left md:flex-row md:items-center md:gap-2";
 
 export function ConnectSection() {
   const [copied, setCopied] = useState(false);

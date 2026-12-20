@@ -69,7 +69,7 @@ export function WorkSection() {
             rel="noopener noreferrer"
             className="group flex flex-col gap-2"
           >
-            <div className="flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-2">
+            <div className="portfolio-row flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-2">
               <Box className={`mr-4 ${job.boxClassName}`}>{job.icon}</Box>
               <p className="text-foreground shrink-0 font-medium">
                 {job.company}

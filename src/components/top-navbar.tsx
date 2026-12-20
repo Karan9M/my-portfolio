@@ -30,7 +30,7 @@ export default function TopNavbar() {
 
   return (
     <LayoutGroup id="profile-avatar-group">
-      <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 pt-6 pb-4 md:pt-10">
+      <div className="site-heading mx-auto flex max-w-2xl items-center gap-3 px-4 pt-6 pb-4 md:pt-10">
         <motion.div
           variants={GENERAL_VARIANT}
           initial="initial"

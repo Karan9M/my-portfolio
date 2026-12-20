@@ -62,7 +62,7 @@ export function EducationSection() {
               target="_blank"
               rel="noopener noreferrer"
               title={`${edu.school} — ${edu.degree}`}
-              className="group flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-2"
+              className="portfolio-row group flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-2"
             >
               <Box className={`mr-4 shrink-0 ${meta.boxClassName}`}>
                 {meta.icon}

@@ -14,7 +14,7 @@ import ThemeToggleButton from "./ui/theme-toggle-button";
 
 export default function Navbar() {
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto mb-4 flex origin-bottom h-full max-h-14">
+    <div className="site-dock pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto mb-4 flex origin-bottom h-full max-h-14">
       {/* Minimal fade — no heavy blur backdrop */}
       <div className="fixed bottom-0 inset-x-0 h-12 w-full bg-gradient-to-t from-background to-transparent" />
       <Dock

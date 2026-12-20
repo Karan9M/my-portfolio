@@ -1,7 +1,7 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 "use client"
 
-import React from "react"
+import { useRef } from "react"
+import { flushSync } from "react-dom"
 import { MoonIcon, SunIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 
@@ -26,47 +26,31 @@ export default function ThemeToggleButton({
   showLabel = false,
   url = "",
 }: ThemeToggleAnimationProps) {
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
 
-  const styleId = "theme-transition-styles"
+  const active = useRef<ViewTransition | null>(null)
 
-  const updateStyles = React.useCallback((css: string, name: string) => {
-    if (typeof window === "undefined") return
-
-    let styleElement = document.getElementById(styleId) as HTMLStyleElement
-
-    console.log("style ELement", styleElement)
-    console.log("name", name)
-
-    if (!styleElement) {
-      styleElement = document.createElement("style")
-      styleElement.id = styleId
-      document.head.appendChild(styleElement)
-    }
-
-    styleElement.textContent = css
-
-    console.log("content updated")
-  }, [])
-
-  const toggleTheme = React.useCallback(() => {
-    const animation = createAnimation(variant, start, url)
-
-    updateStyles(animation.css, animation.name)
-
-    if (typeof window === "undefined") return
-
-    const switchTheme = () => {
-      setTheme(theme === "light" ? "dark" : "light")
-    }
-
-    if (!document.startViewTransition) {
-      switchTheme()
+  function toggleTheme() {
+    const next = resolvedTheme === "dark" ? "light" : "dark"
+    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTheme(next)
       return
     }
 
-    document.startViewTransition(switchTheme)
-  }, [theme, setTheme])
+    // Finish a running wipe before taking another snapshot.
+    active.current?.skipTransition()
+    const style = document.createElement("style")
+    style.textContent = createAnimation(variant, start, url).css
+    const transition = document.startViewTransition(() => {
+      document.head.appendChild(style)
+      flushSync(() => setTheme(next))
+    })
+    active.current = transition
+    transition.finished.finally(() => {
+      style.remove()
+      if (active.current === transition) active.current = null
+    })
+  }
 
   return (
     <Button

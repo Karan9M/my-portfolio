@@ -33,10 +33,6 @@ const generateSVG = (variant: AnimationVariant, start: AnimationStart) => {
   }
   const { cx, cy } = positionCoords
 
-  if (variant === "circle") {
-    return `data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="${cx}" cy="${cy}" r="20" fill="white"/></svg>`
-  }
-
   if (variant === "circle-blur") {
     return `data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter></defs><circle cx="${cx}" cy="${cy}" r="18" fill="white" filter="url(%23blur)"/></svg>`
   }
@@ -107,48 +103,39 @@ export const createAnimation = (
       `,
     }
   }
-  if (variant === "circle" && start == "center") {
+  if (variant === "circle") {
+    const origin = transformOrigin ?? "center"
     return {
-      name: `${variant}-${start}`,
+      name: `circle-${start}`,
       css: `
-       ::view-transition-group(root) {
-        animation-duration: 0.7s;
-        animation-timing-function: var(--expo-out);
-      }
-            
-      ::view-transition-new(root) {
-        animation-name: reveal-light;
-      }
-
-      ::view-transition-old(root),
-      .dark::view-transition-old(root) {
-        animation: none;
-        z-index: -1;
-      }
-      .dark::view-transition-new(root) {
-        animation-name: reveal-dark;
-      }
-
-      @keyframes reveal-dark {
-        from {
-          clip-path: circle(0% at 50% 50%);
+        /* Only snapshot the outgoing theme. The new page stays interactive. */
+        :root { view-transition-name: none; }
+        @property --theme-radius {
+          syntax: "<percentage>";
+          inherits: false;
+          initial-value: 0%;
         }
-        to {
-          clip-path: circle(100.0% at 50% 50%);
+        ::view-transition,
+        ::view-transition-group(root),
+        ::view-transition-image-pair(root),
+        ::view-transition-old(root) {
+          pointer-events: none;
+          animation: none;
+          mix-blend-mode: normal;
         }
-      }
-
-      @keyframes reveal-light {
-        from {
-           clip-path: circle(0% at 50% 50%);
+        ::view-transition-old(root) {
+          mask-image: radial-gradient(circle farthest-corner at ${origin},
+            transparent var(--theme-radius), black calc(var(--theme-radius) + .15%));
+          animation: theme-reveal 520ms cubic-bezier(.4, 0, .2, 1) both;
         }
-        to {
-          clip-path: circle(100.0% at 50% 50%);
+        @keyframes theme-reveal {
+          from { --theme-radius: 0%; }
+          to { --theme-radius: 101%; }
         }
-      }
       `,
     }
   }
+
   if (variant === "gif") {
     return {
       name: `${variant}-${start}`,
