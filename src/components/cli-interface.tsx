@@ -78,8 +78,8 @@ function stripMd(text: string) {
 }
 
 const SHORT_DEGREES: Record<string, string> = {
-  "Bachelor of Engineering — Computer Science (Lateral Entry via Diploma)":
-    "B.E. Computer Science",
+  "Bachelor of Engineering — Computer Science & Information Technology (Lateral Entry via Diploma)":
+    "B.E. CS & IT",
   "Diploma — Computer Science": "Diploma, Computer Science",
 };
 

@@ -17,7 +17,7 @@ export const DATA = {
   description:
     "Full-Stack Product Engineer — shipping B2B SaaS and AI products end to end.",
   summary:
-    "Full-stack product engineer shipping B2B SaaS and AI products end to end. Currently building at Superkalam (YC-backed edtech). Previously shipped AiLeadz (250M+ contacts), MaterialMate, MyClassGPT, and SwiftUI.",
+    "Full-stack product engineer shipping B2B SaaS and AI products end to end. Previously built at Superkalam (YC-backed edtech) and shipped AiLeadz (250M+ contacts), MaterialMate, MyClassGPT, and SwiftUI.",
   avatarUrl: "/profile-pic.jpeg",
   skills: [
     "TypeScript",
@@ -164,12 +164,12 @@ export const DATA = {
       href: "https://superkalam.com/",
       badges: ["YC-backed", "Remote"],
       location: "Remote",
-      title: "Product Engineering Intern",
+      title: "Fullstack Research Intern",
       logoUrl: "/images/superkalam.png",
       start: "Apr 2026",
-      end: "Present",
+      end: "Jul 2026",
       description:
-        "Owning the web learning platform end-to-end — learn module, leaderboards, dashboards, and current affairs for a YC-backed edtech.",
+        "Owned features across the web learning platform — learn module, leaderboards, dashboards, and current affairs for a YC-backed edtech.",
     },
     {
       company: "SpeedMVPs",
@@ -200,7 +200,7 @@ export const DATA = {
     {
       school: "LJ University",
       href: "https://ljku.edu.in/",
-      degree: "Bachelor of Engineering — Computer Science (Lateral Entry via Diploma)",
+      degree: "Bachelor of Engineering — Computer Science & Information Technology (Lateral Entry via Diploma)",
       logoUrl: "/images/lju.png",
       start: "2024",
       end: "2027",

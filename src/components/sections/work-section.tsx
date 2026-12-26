@@ -13,10 +13,10 @@ const work = [
   {
     company: "Superkalam",
     href: "https://superkalam.com/",
-    title: "Product Engineering Intern",
+    title: "Fullstack Research Intern",
     description:
-      "Owning the web learning platform end-to-end — learn module, leaderboards, dashboards, and current affairs for a YC-backed edtech.",
-    period: "Apr 2026 – Present",
+      "Owned features across the web learning platform — learn module, leaderboards, dashboards, and current affairs for a YC-backed edtech.",
+    period: "Apr 2026 – Jul 2026",
     badges: ["YC-backed", "Remote"],
     // Idle→hover gradient matches the Box (Manu settings-chip language)
     badgeAccent:

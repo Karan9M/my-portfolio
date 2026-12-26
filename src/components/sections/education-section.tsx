@@ -10,8 +10,8 @@ const iconClass =
 
 /** Short labels for the landing row — full degree stays in resume data */
 const shortDegree: Record<string, string> = {
-  "Bachelor of Engineering — Computer Science (Lateral Entry via Diploma)":
-    "B.E. Computer Science",
+  "Bachelor of Engineering — Computer Science & Information Technology (Lateral Entry via Diploma)":
+    "B.E. CS & IT",
   "Diploma — Computer Science": "Diploma — Computer Science",
   "SSC Boards": "SSC Boards",
 };
@@ -20,7 +20,7 @@ const educationMeta: Record<
   string,
   { boxClassName: string; icon: React.ReactNode }
 > = {
-  "Bachelor of Engineering — Computer Science (Lateral Entry via Diploma)": {
+  "Bachelor of Engineering — Computer Science & Information Technology (Lateral Entry via Diploma)": {
     boxClassName:
       "bg-gradient-to-b from-violet-400 to-violet-600 ring-offset-violet-500",
     icon: <IconSchool className={iconClass} />,

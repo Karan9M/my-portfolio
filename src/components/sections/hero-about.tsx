@@ -6,9 +6,9 @@ export function HeroAbout() {
     <div>
       <div className="text-foreground pt-2 text-base leading-relaxed">
         I&apos;m a full-stack product engineer at heart, shipping B2B SaaS and
-        AI products end to end. Right now I&apos;m building at{" "}
+        AI products end to end. Previously, I worked at{" "}
         <LinkPreview url="https://superkalam.com">Superkalam</LinkPreview> — a
-        YC-backed edtech — owning features from idea to production.
+        YC-backed edtech — taking features from idea to production.
       </div>
       <div className="text-foreground pt-4 text-base leading-relaxed">
         I&apos;m most active on{" "}
